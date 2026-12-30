@@ -1,0 +1,128 @@
+{
+  "trained_on": "2026-12-30",
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1"
+  },
+  "rows": {
+    "train": 25927,
+    "test": 6482
+  },
+  "threshold": 0.7269725584506396,
+  "cv_pr_auc": 0.9026,
+  "best_params": {
+    "colsample_bytree": 0.9329770563201687,
+    "gamma": 1.0616955533913808,
+    "learning_rate": 0.03272447970178924,
+    "max_depth": 7.0,
+    "min_child_weight": 1.0,
+    "n_estimators": 463.0,
+    "subsample": 0.8099025726528951
+  },
+  "test_metrics": {
+    "logistic_regression": {
+      "roc_auc": 0.8716,
+      "pr_auc": 0.7082,
+      "brier": 0.1394,
+      "accuracy": 0.8548,
+      "precision": 0.6617,
+      "recall": 0.6883,
+      "f1": 0.6747,
+      "threshold": 0.6501,
+      "confusion_matrix": [
+        [
+          4565,
+          499
+        ],
+        [
+          442,
+          976
+        ]
+      ]
+    },
+    "xgboost_calibrated": {
+      "roc_auc": 0.9541,
+      "pr_auc": 0.9141,
+      "brier": 0.0514,
+      "accuracy": 0.9388,
+      "precision": 0.9671,
+      "recall": 0.7454,
+      "f1": 0.8419,
+      "threshold": 0.727,
+      "confusion_matrix": [
+        [
+          5028,
+          36
+        ],
+        [
+          361,
+          1057
+        ]
+      ]
+    }
+  },
+  "feature_ranges": {
+    "person_age": {
+      "p01": 21.0,
+      "p99": 49.0
+    },
+    "person_income": {
+      "p01": 14400.0,
+      "p99": 227500.0
+    },
+    "person_emp_length": {
+      "p01": 0.0,
+      "p99": 18.0
+    },
+    "loan_amnt": {
+      "p01": 1012.9999999999995,
+      "p99": 29000.0
+    },
+    "loan_int_rate": {
+      "p01": 5.42,
+      "p99": 18.62
+    },
+    "loan_percent_income": {
+      "p01": 0.02,
+      "p99": 0.49
+    },
+    "cb_person_cred_hist_length": {
+      "p01": 2.0,
+      "p99": 17.0
+    }
+  },
+  "grade_rate_ranges": {
+    "A": [
+      5.42,
+      8.94
+    ],
+    "B": [
+      9.62,
+      12.53
+    ],
+    "C": [
+      11.78,
+      15.23
+    ],
+    "D": [
+      13.55,
+      17.27
+    ],
+    "E": [
+      14.93,
+      19.42
+    ],
+    "F": [
+      16.04,
+      21.12
+    ],
+    "G": [
+      18.84,
+      22.11
+    ]
+  },
+  "calibration": {
+    "a": -7.499479593296234,
+    "b": 4.280583778697852
+  }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Credit Ledger — Loan Risk Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead__mark">
+      <svg class="masthead__seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" />
+        <circle cx="20" cy="20" r="13" />
+        <path d="M20 10 L20 30 M10 20 L30 20" />
+      </svg>
+      <div>
+        <h1>Credit Ledger</h1>
+        <p class="masthead__tag">An underwriting desk for consumer loan applications</p>
+      </div>
+    </div>
+    <div class="masthead__status" id="apiStatus">
+      <span class="dot" id="apiDot"></span>
+      <span id="apiStatusText">checking service…</span>
+    </div>
+  </header>
+
+  <div class="samples">
+    <span>Try an example:</span>
+    <button type="button" data-sample="low">Lower-risk applicant</button>
+    <button type="button" data-sample="high">Higher-risk applicant</button>
+  </div>
+
+  <form class="ledger" id="riskForm" novalidate>
+
+    <fieldset class="ledger__section">
+      <legend>01 — Applicant</legend>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="person_age">Age</label>
+          <p class="field-hint" id="person_age_hint">Whole number, 18 to 100.</p>
+          <p class="field-error" id="person_age_error" hidden></p>
+        </div>
+        <div class="field">
+          <input type="number" id="person_age" aria-describedby="person_age_hint person_age_error" name="person_age" min="18" max="100" step="1" value="30" required />
+          <span class="unit">years</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="person_income">Annual income</label>
+          <p class="field-hint" id="person_income_hint">Yearly income before tax in US dollars, 1,000 to 10,000,000.</p>
+          <p class="field-error" id="person_income_error" hidden></p>
+        </div>
+        <div class="field">
+          <span class="unit unit--prefix">$</span>
+          <input type="number" id="person_income" aria-describedby="person_income_hint person_income_error" name="person_income" min="1000" max="10000000" step="any" value="55000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="person_home_ownership">Home ownership</label>
+          <p class="field-hint" id="person_home_ownership_hint">Choose how the applicant currently lives.</p>
+          <p class="field-error" id="person_home_ownership_error" hidden></p>
+        </div>
+        <div class="field">
+          <select id="person_home_ownership" aria-describedby="person_home_ownership_hint person_home_ownership_error" name="person_home_ownership" required>
+            <option value="" selected disabled>Select…</option>
+            <option value="RENT">Renting</option>
+            <option value="MORTGAGE">Mortgage</option>
+            <option value="OWN">Owns outright</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="person_emp_length">Employment length</label>
+          <p class="field-hint" id="person_emp_length_hint">Years worked in total, 0 to 60. Half years are allowed (e.g. 2.5).</p>
+          <p class="field-error" id="person_emp_length_error" hidden></p>
+        </div>
+        <div class="field">
+          <input type="number" id="person_emp_length" aria-describedby="person_emp_length_hint person_emp_length_error" name="person_emp_length" min="0" max="60" step="0.5" value="5" required />
+          <span class="unit">years</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="ledger__section">
+      <legend>02 — Loan request</legend>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="loan_intent">Purpose</label>
+          <p class="field-hint" id="loan_intent_hint">Choose what the money will be used for.</p>
+          <p class="field-error" id="loan_intent_error" hidden></p>
+        </div>
+        <div class="field">
+          <select id="loan_intent" aria-describedby="loan_intent_hint loan_intent_error" name="loan_intent" required>
+            <option value="" selected disabled>Select…</option>
+            <option value="PERSONAL">Personal</option>
+            <option value="EDUCATION">Education</option>
+            <option value="MEDICAL">Medical</option>
+            <option value="VENTURE">Venture</option>
+            <option value="HOMEIMPROVEMENT">Home improvement</option>
+            <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="loan_grade">Loan grade</label>
+          <p class="field-hint" id="loan_grade_hint">Credit grade given by the lender: A is safest, G is riskiest.</p>
+          <p class="field-error" id="loan_grade_error" hidden></p>
+        </div>
+        <div class="field">
+          <select id="loan_grade" aria-describedby="loan_grade_hint loan_grade_error" name="loan_grade" required>
+            <option value="" selected disabled>Select…</option>
+            <option value="A">A — lowest risk</option>
+            <option value="B">B — low risk</option>
+            <option value="C">C — moderate risk</option>
+            <option value="D">D — elevated risk</option>
+            <option value="E">E — high risk</option>
+            <option value="F">F — very high risk</option>
+            <option value="G">G — highest risk</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="loan_amnt">Loan amount</label>
+          <p class="field-hint" id="loan_amnt_hint">US dollars, 500 to 35,000.</p>
+          <p class="field-error" id="loan_amnt_error" hidden></p>
+        </div>
+        <div class="field">
+          <span class="unit unit--prefix">$</span>
+          <input type="number" id="loan_amnt" aria-describedby="loan_amnt_hint loan_amnt_error" name="loan_amnt" min="500" max="35000" step="any" value="10000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="loan_int_rate">Interest rate</label>
+          <p class="field-hint" id="loan_int_rate_hint">Yearly rate in percent, 1 to 40.</p>
+          <p class="field-error" id="loan_int_rate_error" hidden></p>
+        </div>
+        <div class="field">
+          <input type="number" id="loan_int_rate" aria-describedby="loan_int_rate_hint loan_int_rate_error" name="loan_int_rate" min="1" max="40" step="0.01" value="11" required />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="loan_percent_income">Loan-to-income ratio</label>
+          <p class="field-hint" id="loan_percent_income_hint">Calculated for you: loan amount ÷ annual income.</p>
+        </div>
+        <div class="field">
+          <output id="loan_percent_income" for="person_income loan_amnt">0.18</output>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="ledger__section">
+      <legend>03 — Credit bureau file</legend>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="cb_person_default_on_file">Prior default on file</label>
+          <p class="field-hint" id="cb_person_default_on_file_hint">Has the applicant failed to repay a loan before?</p>
+          <p class="field-error" id="cb_person_default_on_file_error" hidden></p>
+        </div>
+        <div class="field">
+          <select id="cb_person_default_on_file" aria-describedby="cb_person_default_on_file_hint cb_person_default_on_file_error" name="cb_person_default_on_file" required>
+            <option value="" selected disabled>Select…</option>
+            <option value="N">No</option>
+            <option value="Y">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__text">
+          <label for="cb_person_cred_hist_length">Credit history length</label>
+          <p class="field-hint" id="cb_person_cred_hist_length_hint">Whole years since the first loan or credit card, 0 to 60.</p>
+          <p class="field-error" id="cb_person_cred_hist_length_error" hidden></p>
+        </div>
+        <div class="field">
+          <input type="number" id="cb_person_cred_hist_length" aria-describedby="cb_person_cred_hist_length_hint cb_person_cred_hist_length_error" name="cb_person_cred_hist_length" min="0" max="60" step="1" value="6" required />
+          <span class="unit">years</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="submit" id="submitBtn">
+        <span class="btn-label">Assess risk</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+      <p class="error-note" id="errorNote" role="alert" hidden></p>
+    </div>
+
+  </form>
+
+  <section class="verdict" id="verdict" aria-live="polite" hidden>
+    <div class="verdict__inner">
+
+      <div class="verdict__gauge">
+        <svg viewBox="0 0 200 200" class="gauge">
+          <circle class="gauge__track" cx="100" cy="100" r="86" />
+          <circle class="gauge__fill" id="gaugeFill" cx="100" cy="100" r="86" />
+          <line class="gauge__threshold" id="gaugeThreshold" x1="100" y1="14" x2="100" y2="30" />
+        </svg>
+        <div class="gauge__readout">
+          <div><span class="gauge__number" id="probNumber">0</span><span class="gauge__percent">%</span></div>
+          <span class="gauge__caption">default probability</span>
+        </div>
+      </div>
+
+      <div class="verdict__detail">
+        <div class="stamp-wrap">
+          <div class="stamp" id="stampBadge">
+            <span id="stampText">LOW RISK</span>
+          </div>
+        </div>
+
+        <dl class="ledger-facts">
+          <div>
+            <dt>Default probability</dt>
+            <dd id="factProb">—</dd>
+          </div>
+          <div>
+            <dt>Decision threshold</dt>
+            <dd id="factThreshold">—</dd>
+          </div>
+          <div>
+            <dt>Model verdict</dt>
+            <dd id="factResult">—</dd>
+          </div>
+        </dl>
+      </div>
+
+    </div>
+
+    <div class="reasons">
+      <h2>What drove this result</h2>
+      <p class="reasons__key"><span class="up">Red raises</span> the risk, <span class="down">green lowers</span> it. Longer bars had more effect (SHAP values).</p>
+      <ul id="reasonList"></ul>
+    </div>
+
+    <ul class="notes" id="noteList" hidden></ul>
+  </section>
+
+  <footer class="foot">
+    <p>Educational demo. Figures are model estimates, not a lending decision, and nothing you enter is stored.</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
