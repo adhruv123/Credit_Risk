@@ -2,6 +2,8 @@
 
 Predicts the probability that a loan applicant defaults and shows **why**, using XGBoost and SHAP. Includes a reproducible training pipeline, a FastAPI service and a web form.
 
+**[Try the live demo](https://credit-risk-344m.onrender.com)**. It runs on a free server, so the first load can take about a minute.
+
 ![Web app showing a high-risk result with its SHAP explanation](reports/figures/app.png)
 
 ## Results
@@ -17,9 +19,30 @@ At the chosen threshold, 97% of the applicants flagged as high risk did default,
 
 ![Precision-recall and calibration curves](reports/figures/model_performance.png)
 
+## Dataset
+
+`data/credit_risk_dataset.csv` contains 32,581 loan records. Each row is one loan, and about 22% of the borrowers defaulted. The goal is to predict `loan_status` from the other 11 fields.
+
+Source: [Credit Risk Dataset](PASTE-DATASET-LINK-HERE). Licence: ADD-LICENCE-HERE.
+
+| Field | Meaning | Values |
+|---|---|---|
+| `person_age` | Applicant's age | Years |
+| `person_income` | Annual income | Treated as US dollars |
+| `person_home_ownership` | Housing situation | RENT, MORTGAGE, OWN, OTHER |
+| `person_emp_length` | Employment length | Years (895 missing) |
+| `loan_intent` | Purpose of the loan | PERSONAL, EDUCATION, MEDICAL, VENTURE, HOMEIMPROVEMENT, DEBTCONSOLIDATION |
+| `loan_grade` | Credit grade of the loan | A (lowest risk) to G (highest risk) |
+| `loan_amnt` | Loan amount | 500 to 35,000, treated as US dollars |
+| `loan_int_rate` | Annual interest rate | 5.42 to 23.22 percent (3,116 missing) |
+| `loan_percent_income` | Loan amount divided by annual income | Ratio, for example 0.18 |
+| `cb_person_default_on_file` | Previous default on record | Y, N |
+| `cb_person_cred_hist_length` | Length of credit history | 2 to 30 years |
+| **`loan_status`** | **Target: what the model predicts** | **1 = defaulted, 0 = repaid** |
+
 ## How it works
 
-1. **Cleaning:** removes duplicates and impossible records, such as an age of 144. Missing values are imputed inside the pipeline.
+1. **Cleaning:** removes duplicates and impossible records, such as an age of 144. Missing values are filled with the median inside the pipeline.
 2. **Tuning:** randomized search over 40 XGBoost configurations with stratified 5-fold cross-validation, optimising PR-AUC because the classes are imbalanced.
 3. **Calibration:** Platt scaling corrects the probabilities, which class weighting pushes too high.
 4. **Threshold:** maximises F1 on out-of-fold training predictions. The test set is used only for the final scores.
@@ -39,13 +62,6 @@ uvicorn app.main:app --reload
 ```
 
 Open http://localhost:8000 for the form or http://localhost:8000/docs for the API documentation.
-
-With Docker:
-
-```bash
-docker build -t credit-risk .
-docker run -p 8000:8000 credit-risk
-```
 
 ### Train and test
 
@@ -78,9 +94,11 @@ Invalid values, unknown categories and contradictions (for example, 10 years of 
 
 ```
 app/         FastAPI service, input validation, prediction and explanation
+data/        Loan dataset
 ml/          Data cleaning and model training
 models/      Trained model and its metadata
 notebooks/   Exploratory analysis, evaluation and SHAP walkthrough
+reports/     Figures used in this README
 static/      Web form
 tests/       API, data and model-quality tests
 ```

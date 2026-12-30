@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Explainable Credit Risk API", version="2.0.0", lifespan=lifespan)
 
 
-@app.get("/health")
+@app.get("API_URL +/health")
 def health():
     return {"status": "ok"}
 
