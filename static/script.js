@@ -1,4 +1,5 @@
 (() => {
+  const API_URL = "https://credit-risk-344m.onrender.com";
   const form = document.getElementById("riskForm");
   const submitBtn = document.getElementById("submitBtn");
   const errorNote = document.getElementById("errorNote");
